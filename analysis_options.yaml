@@ -1,0 +1,11 @@
+analyzer:
+  language:
+    strict-casts: false
+  exclude:
+    - example/**
+
+linter:
+  rules:
+    - avoid_print
+    - prefer_const_constructors
+    - unawaited_futures

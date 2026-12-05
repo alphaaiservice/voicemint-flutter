@@ -1,0 +1,13 @@
+name: voicemint_example
+description: A minimal screen that talks to a VoiceMint agent.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  voicemint:
+    path: ../

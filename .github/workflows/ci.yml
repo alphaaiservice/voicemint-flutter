@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  flutter:
+    # The Dart layer with the native side faked, against protocol/test-vectors.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze lib test
+      - run: flutter test
+  # The native plugin code (android/, ios/) compiles inside a Flutter app; it
+  # needs voicemint-android on Maven and voicemint-ios on CocoaPods first
+  # (see README "Publishing order").
