@@ -12,7 +12,7 @@ export 'src/method_channel.dart' show MethodChannelVoiceMint;
 export 'src/protocol.dart';
 export 'src/session.dart';
 
-const String voiceMintVersion = '0.1.0';
+const String voiceMintVersion = '0.1.1';
 
 /// Plugin entry points.
 class VoiceMint {
