@@ -14,8 +14,8 @@ Pod::Spec.new do |s|
   # version released on CocoaPods trunk. Keep it in step with
   # voicemintAndroidVersion in android/build.gradle; release.yml fails if either
   # is not published. To test an unreleased SDK, add to your app's ios/Podfile:
-  #   pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.0'
-  #   pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.0'
-  s.dependency 'VoiceMint', '~> 0.1.0'
+  #   pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
+  #   pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
+  s.dependency 'VoiceMint', '~> 0.1.1'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
 end
