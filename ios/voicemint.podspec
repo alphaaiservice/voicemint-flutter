@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'voicemint'
-  s.version          = '0.1.0'
+  s.version          = '0.1.1'
   s.summary          = 'Flutter plugin: talk to a VoiceMint agent by voice.'
   s.homepage         = 'https://github.com/alphaaiservice/voicemint-flutter'
   s.license          = { :type => 'MIT', :file => '../LICENSE' }

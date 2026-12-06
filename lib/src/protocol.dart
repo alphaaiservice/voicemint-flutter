@@ -8,7 +8,7 @@ library;
 /// The mobile protocol version this package expects (protocol/test-vectors/manifest.json).
 const int protocolVersion = 1;
 
-const String defaultBaseUrl = 'https://voicemint-api.alphaaiservice.com';
+const String defaultBaseUrl = 'https://api.voicemint.io';
 
 enum SessionState {
   connecting('connecting'),
