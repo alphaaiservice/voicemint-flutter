@@ -17,11 +17,18 @@ rootProject.allprojects {
     repositories {
         google()
         mavenCentral()
-        // Until voicemint-android is on Maven Central: `./gradlew publishToMavenLocal`
-        // in a clone of https://github.com/alphaaiservice/voicemint-android.
-        mavenLocal()
+        // Opt-in, for testing an unreleased voicemint-android only: run
+        // `./gradlew publishToMavenLocal` in a clone of
+        // https://github.com/alphaaiservice/voicemint-android, then add
+        // `voicemintUseMavenLocal=true` to your app's android/gradle.properties.
+        if (rootProject.findProperty("voicemintUseMavenLocal") == "true") { mavenLocal() }
     }
 }
+
+// The native SDK, pinned to a version released on Maven Central. Keep it in
+// step with the VoiceMint pod in ios/voicemint.podspec; release.yml fails if
+// either is not published.
+def voicemintAndroidVersion = "0.1.0"
 
 apply plugin: "com.android.library"
 apply plugin: "kotlin-android"
@@ -49,5 +56,5 @@ android {
 }
 
 dependencies {
-    implementation "com.alphaaiservice.voicemint:voicemint-android:0.1.0"
+    implementation "com.alphaaiservice.voicemint:voicemint-android:${voicemintAndroidVersion}"
 }

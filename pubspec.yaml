@@ -1,10 +1,18 @@
 name: voicemint
 description: Talk to a VoiceMint agent by voice from a Flutter app — live voice with echo cancellation, transcripts and barge-in, through the native VoiceMint SDKs.
 version: 0.1.0
-homepage: https://github.com/alphaaiservice/voicemint-flutter
+homepage: https://docs.voicemint.io
 repository: https://github.com/alphaaiservice/voicemint-flutter
 issue_tracker: https://github.com/alphaaiservice/voicemint-flutter/issues
+documentation: https://docs.voicemint.io
+topics:
+  - voice
+  - speech
+  - voice-assistant
+  - ai
+  - audio
 # License: MIT (see LICENSE; pub.dev reads it from the LICENSE file).
+# Publisher: the verified publisher alphaaiservice.com, set on pub.dev (not here).
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
