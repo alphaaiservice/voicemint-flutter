@@ -7,10 +7,11 @@ name: Release
 # alphaaiservice/voicemint-flutter, tag pattern v{{version}}, and the GitHub
 # Actions environment pub.dev. pub.dev only accepts runs triggered by a tag push.
 #
-# The plugin links the native SDKs (voicemint-android on Maven Central, the
-# VoiceMint pod on CocoaPods trunk) by version, so those must be released
-# first: a release fails if android/build.gradle or the podspec point at local
-# paths or at versions that are not published.
+# The plugin links the native SDKs (voicemint-android on Maven Central,
+# voicemint-ios by its git tag through ios/voicemint/Package.swift or the
+# CocoaPods :git fallback) by version, so those must be released first: a
+# release fails if android/build.gradle, the podspec or Package.swift point at
+# local paths or at versions that are not published.
 
 on:
   push:

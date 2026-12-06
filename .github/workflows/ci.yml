@@ -24,5 +24,25 @@ jobs:
       - run: flutter analyze lib test
       - run: flutter test
   # The native plugin code (android/, ios/) compiles inside a Flutter app; it
-  # needs voicemint-android on Maven and voicemint-ios on CocoaPods first
-  # (see README "Publishing order").
+  # needs voicemint-android on Maven Central and the voicemint-ios git tag
+  # (see README "Install").
+
+  ios-manifests:
+    # ios/voicemint/Package.swift (Swift Package Manager) and ios/voicemint.podspec
+    # (CocoaPods) must parse and pin the same voicemint-ios version. The plugin
+    # sources import Flutter, so they are only built inside a Flutter app.
+    runs-on: ubuntu-latest
+    container: swift:5.10-jammy
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: The Swift package parses and resolves voicemint-ios
+        working-directory: ios/voicemint
+        run: |
+          swift package dump-package > /dev/null
+          swift package resolve
+          swift package show-dependencies
+      - name: Native SDK versions are explicit and consistent
+        run: |
+          apt-get update -qq && apt-get install -y -qq curl git > /dev/null
+          bash .github/scripts/check-native-deps.sh android/build.gradle ios/voicemint.podspec
