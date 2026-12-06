@@ -1,0 +1,141 @@
+name: Release
+
+# Publishes voicemint to pub.dev when a tag v<version> is pushed. See RELEASING.md.
+#
+# pub.dev automated publishing (GitHub OIDC, no token): on pub.dev, the package
+# admin page must have automated publishing enabled for repository
+# alphaaiservice/voicemint-flutter, tag pattern v{{version}}, and the GitHub
+# Actions environment pub.dev. pub.dev only accepts runs triggered by a tag push.
+#
+# The plugin links the native SDKs (voicemint-android on Maven Central, the
+# VoiceMint pod on CocoaPods trunk) by version, so those must be released
+# first: a release fails if android/build.gradle or the podspec point at local
+# paths or at versions that are not published.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and check only (pub.dev accepts publishing from tag pushes only)."
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Version, changelog and native dependencies
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.gate.outputs.version }}
+      tag: ${{ steps.gate.outputs.tag }}
+      publish: ${{ steps.gate.outputs.publish }}
+      prerelease: ${{ steps.gate.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the version, the tag and CHANGELOG.md
+        id: gate
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          version="$(sed -n 's/^version: *\([^ #]*\).*$/\1/p' pubspec.yaml)"
+          fail=0
+          check() { # check <what> <value>
+            if [ "$2" != "$version" ]; then
+              echo "::error::$1 is '$2' but pubspec.yaml says $version"
+              fail=1
+            fi
+          }
+          check "ios/voicemint.podspec version" "$(sed -n "s/^ *s\.version *= *'\(.*\)'$/\1/p" ios/voicemint.podspec)"
+          check "android/build.gradle version" "$(sed -n 's/^version "\(.*\)"$/\1/p' android/build.gradle)"
+          if [ "$fail" != 0 ]; then exit 1; fi
+          bash .github/scripts/release-verify.sh "$version"
+      # A dry run only warns about unpublished native SDKs; a release fails.
+      - name: Native SDK versions are explicit and published
+        env:
+          PUBLISH: ${{ steps.gate.outputs.publish }}
+        run: |
+          flag=""
+          if [ "$PUBLISH" = true ]; then flag=--require-published; fi
+          bash .github/scripts/check-native-deps.sh android/build.gradle ios/voicemint.podspec ${flag:+"$flag"}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: release-notes.md
+
+  ci:
+    name: CI
+    needs: verify
+    uses: ./.github/workflows/ci.yml
+
+  package:
+    name: pub publish --dry-run
+    needs: [verify, ci]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter pub publish --dry-run
+
+  publish-pub-dev:
+    name: Publish to pub.dev
+    needs: [verify, package]
+    # pub.dev refuses OIDC tokens from runs not triggered by a tag push.
+    if: needs.verify.outputs.publish == 'true' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: pub.dev
+      url: https://pub.dev/packages/voicemint/versions/${{ needs.verify.outputs.version }}
+    permissions:
+      contents: read
+      id-token: write # pub.dev automated publishing
+    steps:
+      - uses: actions/checkout@v4
+      # A Flutter package needs the Flutter SDK to resolve, so the Dart-only
+      # reusable workflow (dart-lang/setup-dart/.github/workflows/publish.yml)
+      # cannot publish it. setup-dart is still used: with id-token: write it
+      # registers the GitHub OIDC token for pub.dev, which `flutter pub publish`
+      # (same pub client) then uses.
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - uses: dart-lang/setup-dart@v1
+      - name: Publish
+        run: flutter pub publish --force
+
+  github-release:
+    name: GitHub Release
+    needs: [verify, publish-pub-dev]
+    if: needs.verify.outputs.publish == 'true' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-notes
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.tag }}
+          PRERELEASE: ${{ needs.verify.outputs.prerelease }}
+        run: |
+          flags=()
+          if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file release-notes.md
+          else
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" \
+              --notes-file release-notes.md "${flags[@]}"
+          fi
