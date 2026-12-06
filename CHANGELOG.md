@@ -9,6 +9,17 @@ Released 2026-12-06.
 - `protocol/` re-synced with the canonical copy: the example host in
   MOBILE-PROTOCOL.md and `test-vectors/urls.json` is now `api.voicemint.io`
   (still protocol 1; no wire change).
+- iOS: Swift Package Manager support. The plugin's Swift sources moved to
+  `ios/voicemint/Sources/voicemint/` with `ios/voicemint/Package.swift`
+  (Flutter's plugin layout), which depends on
+  `https://github.com/alphaaiservice/voicemint-ios` up to the next minor
+  version from 0.1.1 (product `VoiceMint`). The CocoaPods podspec still works
+  for apps without Swift Package Manager, but VoiceMint is not on CocoaPods
+  trunk (read-only since 2 December 2026), so those apps add it to their
+  Podfile from the tag `v0.1.1` (see README "iOS").
+- Native SDKs: voicemint-android 0.1.1 (Maven Central) and voicemint-ios
+  0.1.1, the first published native releases.
+- The release check verifies the voicemint-ios tag instead of CocoaPods trunk.
 
 ## 0.1.0
 

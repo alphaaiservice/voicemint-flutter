@@ -26,8 +26,8 @@ rootProject.allprojects {
 }
 
 // The native SDK, pinned to a version released on Maven Central. Keep it in
-// step with the VoiceMint pod in ios/voicemint.podspec; release.yml fails if
-// either is not published.
+// step with voicemint-ios in ios/voicemint.podspec and
+// ios/voicemint/Package.swift; release.yml fails if either is not published.
 def voicemintAndroidVersion = "0.1.1"
 
 apply plugin: "com.android.library"

@@ -33,26 +33,45 @@ Same API as every VoiceMint mobile SDK ([mobile protocol 1](protocol/MOBILE-PROT
 
 ```yaml
 dependencies:
-  voicemint: ^0.1.0
+  voicemint: ^0.1.1
 ```
 
-### Publishing order (until 0.1.1 is on the registries)
+Until `voicemint` is on pub.dev, take it from the git tag:
+`voicemint: {git: {url: https://github.com/alphaaiservice/voicemint-flutter, ref: v0.1.1}}`.
 
-This plugin depends on the native SDKs as published artifacts:
+### Android
 
-- **Android** — `com.alphaaiservice.voicemint:voicemint-android:0.1.1` (Maven
-  Central). Meanwhile: clone voicemint-android and run
-  `./gradlew publishToMavenLocal`, then add `voicemintUseMavenLocal=true` to your
-  app's `android/gradle.properties` so the plugin also looks in `mavenLocal()`.
-- **iOS** — CocoaPods `VoiceMint` + `VoiceMintCore` 0.1.1 (trunk). Meanwhile, in
-  your app's `ios/Podfile`:
+Nothing to add: the plugin depends on
+`com.alphaaiservice.voicemint:voicemint-android:0.1.1` from Maven Central.
+(To try an unreleased native SDK: `./gradlew publishToMavenLocal` in
+voicemint-android, then `voicemintUseMavenLocal=true` in your app's
+`android/gradle.properties`.)
+
+### iOS
+
+The native SDK, [voicemint-ios](https://github.com/alphaaiservice/voicemint-ios),
+is distributed through **Swift Package Manager** only. It is not on CocoaPods
+trunk, which has been read-only since 2 December 2026.
+
+- **Swift Package Manager** (the default from Flutter 3.44; on Flutter
+  3.24–3.43 turn it on with `flutter config --enable-swift-package-manager`):
+  nothing to add.
+  The plugin's `ios/voicemint/Package.swift` depends on
+  `https://github.com/alphaaiservice/voicemint-ios` (up to the next minor
+  version from 0.1.1, product `VoiceMint`), and Flutter adds it to your Xcode
+  project.
+- **CocoaPods** (Swift Package Manager disabled): the plugin's podspec
+  depends on `VoiceMint ~> 0.1.1`, which CocoaPods cannot find on trunk. Add
+  to your app's `ios/Podfile`, inside `target 'Runner' do`, then
+  `pod install`:
 
   ```ruby
   pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
   pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
   ```
-- **pub.dev** — `voicemint`; meanwhile
-  `voicemint: {git: {url: https://github.com/alphaaiservice/voicemint-flutter, ref: v0.1.0}}`.
+
+  Without these lines `pod install` fails with "Unable to find a specification
+  for `VoiceMint`".
 
 Requirements: Flutter ≥ 3.19, Android minSdk 24, iOS 15.
 
