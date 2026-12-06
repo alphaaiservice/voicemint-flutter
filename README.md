@@ -36,20 +36,20 @@ dependencies:
   voicemint: ^0.1.0
 ```
 
-### Publishing order (until 0.1.0 is on the registries)
+### Publishing order (until 0.1.1 is on the registries)
 
 This plugin depends on the native SDKs as published artifacts:
 
-- **Android** — `com.alphaaiservice.voicemint:voicemint-android:0.1.0` (Maven
+- **Android** — `com.alphaaiservice.voicemint:voicemint-android:0.1.1` (Maven
   Central). Meanwhile: clone voicemint-android and run
   `./gradlew publishToMavenLocal`, then add `voicemintUseMavenLocal=true` to your
   app's `android/gradle.properties` so the plugin also looks in `mavenLocal()`.
-- **iOS** — CocoaPods `VoiceMint` + `VoiceMintCore` 0.1.0 (trunk). Meanwhile, in
+- **iOS** — CocoaPods `VoiceMint` + `VoiceMintCore` 0.1.1 (trunk). Meanwhile, in
   your app's `ios/Podfile`:
 
   ```ruby
-  pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.0'
-  pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.0'
+  pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
+  pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
   ```
 - **pub.dev** — `voicemint`; meanwhile
   `voicemint: {git: {url: https://github.com/alphaaiservice/voicemint-flutter, ref: v0.1.0}}`.
