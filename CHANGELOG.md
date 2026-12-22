@@ -7,6 +7,8 @@ Released 2026-12-22.
   from 0.1.2"; with CocoaPods, take the pods from the tag `v0.1.2` (README
   "iOS" updated).
 - README: install from pub.dev (`voicemint: ^0.1.2`); link to voicemint.io.
+- `analysis_options.yaml` excludes `build/`, `android/` and `ios/`, as
+  Flutter 3.50 adds on `flutter pub get`, so the release tree stays clean.
 
 ## 0.1.1
 
