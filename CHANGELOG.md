@@ -23,8 +23,9 @@ Released 2026-12-06.
 
 ## 0.1.0
 
-First release (2026-12-05). Implements mobile protocol 1 through the native
-SDKs (voicemint-android 0.1.0, voicemint-ios 0.1.0).
+Not published: 0.1.1 is the first version on pub.dev. Kept as history. The
+first cut (2026-12-05) implemented mobile protocol 1 through the native SDKs
+(voicemint-android 0.1.0, voicemint-ios 0.1.0).
 
 - `VoiceMintSession` (`start`, `stop`, `mute`, `sendText`) with callbacks
   (`onState`, `onTranscript`, `onAgentAudioLevel`, `onError`, `onEnd`) and a

@@ -1,6 +1,6 @@
 # VoiceMint for Flutter
 
-Let your Flutter app talk to a [VoiceMint](https://voicemint.alphaaiservice.com)
+Let your Flutter app talk to a [VoiceMint](https://voicemint.io)
 agent by voice: microphone in, the agent's voice out, live transcripts, barge-in.
 
 > **Never put a VoiceMint secret key (`vm_sk_…`) in an app.** Your backend
@@ -35,9 +35,6 @@ Same API as every VoiceMint mobile SDK ([mobile protocol 1](protocol/MOBILE-PROT
 dependencies:
   voicemint: ^0.1.1
 ```
-
-Until `voicemint` is on pub.dev, take it from the git tag:
-`voicemint: {git: {url: https://github.com/alphaaiservice/voicemint-flutter, ref: v0.1.1}}`.
 
 ### Android
 
