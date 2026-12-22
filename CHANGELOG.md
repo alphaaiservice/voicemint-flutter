@@ -1,3 +1,13 @@
+## 0.1.2
+
+Released 2026-12-22.
+
+- iOS: uses voicemint-ios 0.1.2 (was 0.1.1), which carries its audio fix.
+  `ios/voicemint/Package.swift` now requires "up to the next minor version
+  from 0.1.2"; with CocoaPods, take the pods from the tag `v0.1.2` (README
+  "iOS" updated).
+- README: install from pub.dev (`voicemint: ^0.1.2`); link to voicemint.io.
+
 ## 0.1.1
 
 Released 2026-12-06.

@@ -33,7 +33,7 @@ Same API as every VoiceMint mobile SDK ([mobile protocol 1](protocol/MOBILE-PROT
 
 ```yaml
 dependencies:
-  voicemint: ^0.1.1
+  voicemint: ^0.1.2
 ```
 
 ### Android
@@ -55,16 +55,16 @@ trunk, which has been read-only since 2 December 2026.
   nothing to add.
   The plugin's `ios/voicemint/Package.swift` depends on
   `https://github.com/alphaaiservice/voicemint-ios` (up to the next minor
-  version from 0.1.1, product `VoiceMint`), and Flutter adds it to your Xcode
+  version from 0.1.2, product `VoiceMint`), and Flutter adds it to your Xcode
   project.
 - **CocoaPods** (Swift Package Manager disabled): the plugin's podspec
-  depends on `VoiceMint ~> 0.1.1`, which CocoaPods cannot find on trunk. Add
+  depends on `VoiceMint ~> 0.1.2`, which CocoaPods cannot find on trunk. Add
   to your app's `ios/Podfile`, inside `target 'Runner' do`, then
   `pod install`:
 
   ```ruby
-  pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
-  pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
+  pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.2'
+  pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.2'
   ```
 
   Without these lines `pod install` fails with "Unable to find a specification
