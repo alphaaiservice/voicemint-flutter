@@ -12,7 +12,7 @@ import PackageDescription
 // voicemintAndroidVersion in ../../android/build.gradle; release.yml checks
 // that all of them are published.
 let voicemintIOSURL = "https://github.com/alphaaiservice/voicemint-ios.git"
-let voicemintIOSVersion: Version = "0.1.1"
+let voicemintIOSVersion: Version = "0.1.2"
 
 let package = Package(
     name: "voicemint",
